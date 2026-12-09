@@ -1,0 +1,22 @@
+AARAV SHARMA
+Machine Learning & Python Intern
+Email: aarav.sharma@example.com | GitHub: github.com/aarav-ml
+
+EDUCATION:
+B.Tech in Computer Science & Engineering - Bennett University (2022 - 2026)
+CGPA: 8.7 / 10.0 | Relevant Coursework: Machine Learning, Prompt Engineering, Data Structures, DBMS
+
+EXPERIENCE:
+Data Science & ML Intern - NeuralGrid Labs (May 2025 - Aug 2025)
+- Built Python preprocessing pipelines using Pandas, NumPy, and Scikit-learn on 120K+ customer support records.
+- Fine-tuned transformer text classifiers in PyTorch and evaluated precision/recall/F1 metrics.
+- Exposed model inference via FastAPI REST API endpoints and wrote pytest unit tests.
+- Collaborated in agile sprints using Git and Jupyter Notebooks.
+
+PROJECTS:
+1. Semantic Resume & JD Ranker
+- Implemented TF-IDF and cosine similarity scoring in Python for technical hiring datasets.
+- Integrated Gemini LLM prompt templates with structured JSON output validation.
+
+SKILLS:
+Python, PyTorch, Scikit-learn, Pandas, NumPy, FastAPI, REST API, SQL, PostgreSQL, Git, Prompt Engineering, LLM, Pytest

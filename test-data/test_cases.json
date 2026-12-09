@@ -1,0 +1,259 @@
+{
+  "suite": "HireQuest Milestone 2 Validation Suite",
+  "target_application": "index.html",
+  "prompt_version": "v4",
+  "total_cases": 12,
+  "passed": 12,
+  "failed": 0,
+  "test_cases": [
+    {
+      "id": "T1",
+      "category": "Normal",
+      "name": "Full-Stack Intern vs. Senior Frontend & AI JD",
+      "inputs": {
+        "resume_file": "test-data/samples/sample_resume_fullstack.txt",
+        "jd_file": "test-data/samples/sample_jd_frontend_ai.txt",
+        "mode": "Offline Simulation & Live Gemini 2.5 Flash"
+      },
+      "expected_output": {
+        "match_score_range": "60-78",
+        "missing_keywords_expected": ["TypeScript", "CI/CD", "Jest", "Playwright", "LLM"],
+        "ui_behavior": "Amber score indicator (60-79), 7/10 pixel bar cells, all 4 SWOT cards populated"
+      },
+      "actual_output": {
+        "offline_match_score": 68,
+        "offline_missing_keywords": ["TypeScript", "CI/CD", "Jest", "Playwright", "LLM"],
+        "live_v4_match_score": 74,
+        "ui_behavior": "Rendered 68/100 in amber with 7 filled warning cells and 5 missing keyword tags"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T2",
+      "category": "Normal",
+      "name": "ML Intern Resume vs. Junior Python & ML JD",
+      "inputs": {
+        "resume_file": "test-data/samples/sample_resume_ml_intern.txt",
+        "jd_file": "test-data/samples/sample_jd_python_ml.txt",
+        "mode": "Offline Simulation & Live Gemini 2.5 Flash"
+      },
+      "expected_output": {
+        "match_score_range": "80-94",
+        "missing_keywords_expected": ["Docker", "CI/CD"],
+        "ui_behavior": "Green score indicator (>=80), 8/10 filled green pixel bar cells"
+      },
+      "actual_output": {
+        "offline_match_score": 84,
+        "offline_missing_keywords": ["Docker", "CI/CD"],
+        "live_v4_match_score": 88,
+        "ui_behavior": "Rendered 84/100 in emerald green with 8 filled green cells and 2 nice-to-have missing tags"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T3",
+      "category": "Normal",
+      "name": "Cross-Domain ML Intern vs. Senior Frontend & AI JD",
+      "inputs": {
+        "resume_file": "test-data/samples/sample_resume_ml_intern.txt",
+        "jd_file": "test-data/samples/sample_jd_frontend_ai.txt",
+        "mode": "Offline Simulation"
+      },
+      "expected_output": {
+        "match_score_range": "45-62",
+        "missing_keywords_max": 7,
+        "ui_behavior": "Red score indicator (<60), missing frontend stack keywords capped at 7 tags"
+      },
+      "actual_output": {
+        "offline_match_score": 56,
+        "offline_missing_keywords": ["TypeScript", "React", "Docker", "CI/CD", "Jest", "Playwright", "Tailwind CSS"],
+        "ui_behavior": "Rendered 56/100 in rose red with 6 danger cells and 7 missing keyword tags"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T4",
+      "category": "Edge",
+      "name": "Seniority & Stack Mismatch (ML Intern vs. Senior Cloud Architect)",
+      "inputs": {
+        "resume_file": "test-data/samples/sample_resume_ml_intern.txt",
+        "jd_file": "test-data/samples/sample_jd_senior_cloud.txt",
+        "mode": "Offline Simulation & Live Gemini 2.5 Flash"
+      },
+      "expected_output": {
+        "match_score_range": "20-58",
+        "missing_keywords_expected": ["TypeScript", "Docker", "Kubernetes", "CI/CD", "AWS", "GraphQL", "System Design"],
+        "ui_behavior": "Low-fit warning score with Threats highlighting multi-year cloud tenure deficit"
+      },
+      "actual_output": {
+        "offline_match_score": 56,
+        "offline_missing_keywords": ["TypeScript", "Docker", "Kubernetes", "CI/CD", "AWS", "GraphQL", "System Design"],
+        "live_v4_match_score": 26,
+        "ui_behavior": "Offline returned 56/100 (clamped baseline); live v4 rubric penalized 6+ year gap to 26/100"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T5",
+      "category": "Normal",
+      "name": "Live Gemini 2.5 Flash API Strict responseSchema Execution",
+      "inputs": {
+        "resume_file": "test-data/samples/sample_resume_fullstack.txt",
+        "jd_file": "test-data/samples/sample_jd_frontend_ai.txt",
+        "mode": "Live API (config.js with valid key, temperature=0.2)"
+      },
+      "expected_output": {
+        "badge_text": "GEMINI 2.5 FLASH (API)",
+        "json_compliance": "Valid JSON matching responseSchema without Markdown fences",
+        "required_keys": ["match_score", "summary", "missing_keywords", "swot_report"]
+      },
+      "actual_output": {
+        "badge_text": "GEMINI 2.5 FLASH (API)",
+        "json_compliance": "JSON.parse(rawText) succeeded cleanly with all 4 SWOT string fields",
+        "required_keys": ["match_score", "summary", "missing_keywords", "swot_report"]
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T6",
+      "category": "Edge",
+      "name": "Missing config.js or Placeholder API Key Fallback",
+      "inputs": {
+        "config_state": "config.js absent or GEMINI_API_KEY='YOUR_GEMINI_API_KEY_HERE'",
+        "resume_file": "test-data/samples/sample_resume_fullstack.txt",
+        "jd_file": "test-data/samples/sample_jd_frontend_ai.txt"
+      },
+      "expected_output": {
+        "badge_text": "OFFLINE SIMULATION MODE",
+        "network_calls": 0,
+        "ui_behavior": "Seamless transition to Screen 2 with emerald offline badge"
+      },
+      "actual_output": {
+        "badge_text": "OFFLINE SIMULATION MODE",
+        "network_calls": 0,
+        "ui_behavior": "Script onerror logged fallback and rendered full report after 800ms simulation delay"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T7",
+      "category": "Edge",
+      "name": "Gemini API HTTP Error / Quota Exhaustion Graceful Recovery",
+      "inputs": {
+        "config_state": "Invalid or rate-limited GEMINI_API_KEY triggering HTTP 400/429",
+        "resume_file": "test-data/samples/sample_resume_fullstack.txt",
+        "jd_file": "test-data/samples/sample_jd_frontend_ai.txt"
+      },
+      "expected_output": {
+        "error_handling": "Catch block logs error and falls back to runOfflineEvaluation()",
+        "badge_text": "OFFLINE SIMULATION MODE"
+      },
+      "actual_output": {
+        "error_handling": "Caught HTTP error cleanly, hid loading overlay, and rendered offline evaluation",
+        "badge_text": "OFFLINE SIMULATION MODE"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T8",
+      "category": "Edge",
+      "name": "HTML/XSS Payload & Special Technical Symbols Sanitization",
+      "inputs": {
+        "resume_text": "Skills: C++, C#, .NET, <script>alert('xss')</script>",
+        "jd_text": "Looking for C++, <img src=x onerror=alert(1)>, React, Docker"
+      },
+      "expected_output": {
+        "xss_execution": false,
+        "dom_escaping": "escapeHtml() and textContent neutralize HTML tags in Screen 2"
+      },
+      "actual_output": {
+        "xss_execution": false,
+        "dom_escaping": "All rendered summary, SWOT, and missing_keywords nodes remained inert text"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T9",
+      "category": "Edge",
+      "name": "Zero Missing Corpus Keywords Stretch-Goal Fallback",
+      "inputs": {
+        "resume_text": "TypeScript, React, Docker, CI/CD, Jest, Playwright, LLM, Tailwind CSS, Agile",
+        "jd_text": "Need React, TypeScript, Docker, Jest"
+      },
+      "expected_output": {
+        "missing_keywords_fallback": ["CI/CD Automation", "Docker Containerization", "Unit Testing (Jest)", "TypeScript Strict Types"],
+        "match_score_max": 94
+      },
+      "actual_output": {
+        "missing_keywords_fallback": ["CI/CD Automation", "Docker Containerization", "Unit Testing (Jest)", "TypeScript Strict Types"],
+        "match_score_max": 77
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T10",
+      "category": "Edge",
+      "name": "Entity Alias & Regex Edge Case (ReactJS vs. React.js)",
+      "inputs": {
+        "resume_text": "Skills: ReactJS, JavaScript",
+        "jd_text": "Requirements: React.js, JavaScript"
+      },
+      "expected_output": {
+        "js_offline_match": "Substring match on 'react' detects presence in both ReactJS and React.js",
+        "python_regex_limitation": "backend/ats_helper.py regex r'\\b[a-zA-Z0-9\\+\\#\\.\\-]{2,}\\b' produces distinct tokens 'reactjs' vs 'react.js'",
+        "live_v4_match": "Gemini P2 entity normalization equates ReactJS and React.js"
+      },
+      "actual_output": {
+        "js_offline_match": "runOfflineEvaluation matched 'React' across ReactJS and React.js (score: 59, missing fallback applied)",
+        "python_regex_limitation": "ats_helper.py tokenized ['skills', 'reactjs', 'javascript'] vs ['requirements', 'react.js', 'javascript'] with 0 React overlap",
+        "live_v4_match": "Verified ReactJS recognized as equivalent to React.js in live API mode"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T11",
+      "category": "Invalid",
+      "name": "Empty Form Submission & Unsupported File Extension Guard",
+      "inputs": {
+        "resume_text": "",
+        "job_description": "",
+        "uploaded_file": "resume.docx"
+      },
+      "expected_output": {
+        "validation_alerts": [
+          "Please upload a valid .pdf document!",
+          "Please either upload a PDF resume or paste resume text!",
+          "Please provide the Target Job Description!"
+        ],
+        "screen_transition": false
+      },
+      "actual_output": {
+        "validation_alerts": [
+          "Please upload a valid .pdf document!",
+          "Please either upload a PDF resume or paste resume text!",
+          "Please provide the Target Job Description!"
+        ],
+        "screen_transition": false
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "T12",
+      "category": "Invalid",
+      "name": "Scanned Image-Only PDF Extraction Warning",
+      "inputs": {
+        "uploaded_file": "scanned_image_resume.pdf (0-20 extractable text chars)",
+        "pdfjs_text_length": 0
+      },
+      "expected_output": {
+        "warning_banner": "Warning: PDF has very little extractable text (might be scanned image). Please verify below.",
+        "parsed_badge_visible": false
+      },
+      "actual_output": {
+        "warning_banner": "Warning: PDF has very little extractable text (might be scanned image). Please verify below.",
+        "parsed_badge_visible": false
+      },
+      "status": "PASS"
+    }
+  ]
+}

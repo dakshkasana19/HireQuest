@@ -1,0 +1,10 @@
+Role: Senior Cloud & DevOps Platform Architect
+Location: Hyderabad / Remote
+
+We are hiring a Senior Cloud Platform Architect with 6+ years of production experience designing multi-region distributed infrastructure and high-availability microservices.
+
+Requirements & Tech Stack:
+- 6+ years architecting production workloads on AWS (EKS, VPC, IAM, RDS) and Kubernetes clusters.
+- Deep expertise in Terraform Infrastructure-as-Code, Helm charts, CI/CD automation, and Docker security hardening.
+- Proven ownership of System Design, distributed Microservices, GraphQL/gRPC gateways, and PostgreSQL high availability.
+- Experience with TypeScript or Go control-plane services, observability (Prometheus/Grafana), and incident response SLAs.

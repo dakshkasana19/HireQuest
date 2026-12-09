@@ -1,0 +1,70 @@
+{
+  "version": "v4",
+  "name": "Final Strict responseSchema Production Configuration",
+  "model": "gemini-2.5-flash",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+  "systemInstruction": "You are an expert ATS (Applicant Tracking System) Screener and Executive Technical Recruiter.\nEvaluate the candidate's resume against the target job description using the SWOT framework:\n- S (Strengths): Candidate's core technical skills, verified achievements, and alignment with the job description.\n- W (Weaknesses): Skill gaps, missing tools, unmentioned qualifications, or experience mismatches against the requirements.\n- O (Opportunities): Areas for high-impact interview pivoting, narrative positioning, and strategic resume enhancement.\n- T (Threats): Potential risks in the candidate profile compared to competitive applicants and stringent job criteria.\n\nReturn STRICT JSON complying with the specified schema without Markdown fences.",
+  "userPromptTemplate": "TARGET JOB DESCRIPTION:\n{{TARGET_JOB_DESCRIPTION}}\n\nCANDIDATE RESUME:\n{{CANDIDATE_RESUME}}",
+  "rubricWeights": {
+    "coreTechnicalSkills": 0.5,
+    "domainProjectExperience": 0.3,
+    "toolingTestingSoftSkills": 0.2
+  },
+  "generationConfig": {
+    "temperature": 0.2,
+    "responseMimeType": "application/json",
+    "responseSchema": {
+      "type": "OBJECT",
+      "properties": {
+        "match_score": {
+          "type": "INTEGER",
+          "description": "Match score between 0 and 100"
+        },
+        "summary": {
+          "type": "STRING",
+          "description": "Executive summary of candidate fit"
+        },
+        "missing_keywords": {
+          "type": "ARRAY",
+          "items": {
+            "type": "STRING"
+          },
+          "description": "List of key skills or credentials missing in resume but emphasized in JD"
+        },
+        "swot_report": {
+          "type": "OBJECT",
+          "properties": {
+            "strengths": {
+              "type": "STRING",
+              "description": "Core technical skills and alignment with JD"
+            },
+            "weaknesses": {
+              "type": "STRING",
+              "description": "Skill gaps, missing tools, or experience mismatches"
+            },
+            "opportunities": {
+              "type": "STRING",
+              "description": "High-impact interview pivots and resume enhancement"
+            },
+            "threats": {
+              "type": "STRING",
+              "description": "Risks compared to competitive applicants"
+            }
+          },
+          "required": [
+            "strengths",
+            "weaknesses",
+            "opportunities",
+            "threats"
+          ]
+        }
+      },
+      "required": [
+        "match_score",
+        "summary",
+        "missing_keywords",
+        "swot_report"
+      ]
+    }
+  }
+}

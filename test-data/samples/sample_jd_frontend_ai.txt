@@ -1,0 +1,12 @@
+Role: Senior Frontend & AI Application Engineer
+Location: Remote / Hybrid
+
+We are seeking a Frontend & AI Engineer with expertise in building responsive, high-performance web applications and orchestrating LLMs.
+
+Requirements & Tech Stack:
+- 3+ years experience with React.js, Tailwind CSS, modern TypeScript/JavaScript.
+- Strong understanding of client-side browser performance, Web APIs, and PDF parsing.
+- Hands-on experience integrating LLM APIs (Gemini, Claude, or OpenAI) with structured JSON schemas.
+- Strong knowledge of CI/CD pipelines, Docker containerization, and unit/integration testing (Jest/Playwright).
+- Demonstrated ability to convert product requirements into metrics-driven user experiences.
+- Exceptional communication skills and STAR/STAB interview competencies.

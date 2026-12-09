@@ -1,0 +1,11 @@
+Role: Junior Python & Machine Learning Engineer
+Location: Bengaluru / Hybrid
+
+We are looking for an early-career Python & Machine Learning Engineer to help build NLP pipelines, model inference services, and LLM-backed evaluation workflows.
+
+Requirements & Tech Stack:
+- Strong proficiency in Python, Pandas, NumPy, and Scikit-learn or PyTorch.
+- Experience building REST API services using FastAPI or Flask backed by PostgreSQL.
+- Familiarity with Prompt Engineering, LLM integration, and automated testing (Pytest).
+- Solid grasp of Git workflows and Agile development practices.
+- Nice to have: Docker containerization and CI/CD pipeline exposure.

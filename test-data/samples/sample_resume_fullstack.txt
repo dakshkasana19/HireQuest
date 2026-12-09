@@ -1,0 +1,19 @@
+DAKSH KASANA
+Full Stack Developer & Prompt Engineer
+Email: daksh@example.com | GitHub: github.com/dakshkasana
+
+EXPERIENCE:
+Full Stack Developer Intern - TechCorp (2024 - Present)
+- Worked on web applications using JavaScript, HTML, CSS, React, and Node.js.
+- Fixed frontend bugs and added responsive styling.
+- Handled API integration with backend services and wrote SQL queries.
+- Participated in weekly agile standups and code reviews.
+
+PROJECTS:
+1. ATS Resume Screener & Analyzer
+- Built a web app to parse resume documents using client-side libraries.
+- Implemented heuristic keyword matching and prompt engineering techniques.
+- Integrated AI evaluation to give candidates tailored feedback.
+
+SKILLS:
+JavaScript, React.js, Tailwind CSS, Python, Node.js, REST APIs, Git, Docker (Basic), SQL
